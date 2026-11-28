@@ -11,6 +11,10 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+if (!existsSync(join(repoRoot, 'app', 'index.html'))) {
+  throw new Error('app/index.html is missing: the site must be in app/ beside main.ts');
+}
+
 mkdirSync(outputDir, { recursive: true });
 cpSync(join(repoRoot, 'app'), join(outputDir, 'app'), { recursive: true });
 mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
